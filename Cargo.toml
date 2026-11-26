@@ -1,6 +1,6 @@
 [package]
 name = "mail-mcp"
-version = "0.5.1"
+version = "0.5.2"
 edition = "2024"
 license = "MIT"
 description = "Email MCP server for AI agents over IMAP, SMTP, Microsoft Graph and EWS"
@@ -22,6 +22,7 @@ lettre = { version = "0.11", default-features = false, features = ["tokio1-rustl
 mailparse = "0.16.1"
 quick-xml = "0.36"
 regex = "1.12.1"
+sha2 = "0.10"
 reqwest = { version = "0.12", default-features = false, features = ["rustls-tls", "json"] }
 rmcp = { version = "0.16.0", features = ["server", "transport-io", "transport-streamable-http-server", "macros"] }
 rustls = "0.23.32"

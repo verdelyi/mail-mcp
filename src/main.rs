@@ -126,6 +126,8 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
         use std::sync::Arc;
         let tm = Arc::new(oauth2::TokenManager::new(
             config.ews_oauth2_accounts.clone(),
+            "ews",
+            oauth2::TokenStore::from_config(&config),
         ));
         let q = if query.is_empty() {
             None
@@ -153,6 +155,8 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
         use std::sync::Arc;
         let tm = Arc::new(oauth2::TokenManager::new(
             config.ews_oauth2_accounts.clone(),
+            "ews",
+            oauth2::TokenStore::from_config(&config),
         ));
         let mut total = 0;
         loop {
@@ -222,6 +226,8 @@ async fn selftest_ews_mutate(
 
     let tm = Arc::new(oauth2::TokenManager::new(
         config.ews_oauth2_accounts.clone(),
+        "ews",
+        oauth2::TokenStore::from_config(&config),
     ));
     let me = config
         .ews_accounts
@@ -312,6 +318,8 @@ async fn selftest_ews_search(
 
     let tm = Arc::new(oauth2::TokenManager::new(
         config.ews_oauth2_accounts.clone(),
+        "ews",
+        oauth2::TokenStore::from_config(&config),
     ));
     let me = config
         .ews_accounts
@@ -646,6 +654,8 @@ fn graph_tm_for(
     }
     Ok(std::sync::Arc::new(oauth2::TokenManager::new(
         config.graph_oauth2_accounts.clone(),
+        "graph",
+        oauth2::TokenStore::from_config(config),
     )))
 }
 

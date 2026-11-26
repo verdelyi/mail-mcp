@@ -15,6 +15,18 @@
 
 Most email MCP servers only do IMAP reads. This one does **everything**: read, search, send, reply, forward, bulk operations, Microsoft Graph API, and Exchange Web Services — with real OAuth2, multi-account, and multi-provider support. Written in Rust for speed and safety.
 
+## What's New in v0.5.2
+
+- **Rotated OAuth2 refresh tokens are kept** (ported from upstream v0.6.0). Microsoft returns
+  a new refresh token on every refresh, and each one expires 90 days after it was issued; the
+  server used to discard it and always refresh with the configured token, so that token died
+  90 days after the login. The newest token is now used for the next refresh, and with
+  `MAIL_OAUTH2_TOKEN_STORE=<file>` it is also saved (mode 600) and reloaded at startup. Each
+  entry carries the SHA-256 of the configured token it came from, so putting a new token in the
+  environment always takes effect. Store errors are logged, never fatal.
+- **Dependency security update** (lock file only): rustls, rustls-webpki, aws-lc-sys, ammonia,
+  tokio, lettre, quinn-proto and others moved to fixed versions.
+
 ## What's New in v0.5.1
 
 Merges upstream v0.5.0 (draft tools) with the Graph work below.

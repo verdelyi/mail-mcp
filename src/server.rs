@@ -95,11 +95,14 @@ impl MailImapServer {
     /// Initializes cursor store with configured TTL and max entries.
     pub fn new(config: ServerConfig, update_notice: Option<String>) -> Self {
         let cursor_store = CursorStore::new(config.cursor_ttl_seconds, config.cursor_max_entries);
+        let token_store = crate::oauth2::TokenStore::from_config(&config);
         let token_manager = if config.oauth2_accounts.is_empty() {
             None
         } else {
             Some(Arc::new(crate::oauth2::TokenManager::new(
                 config.oauth2_accounts.clone(),
+                "oauth2",
+                token_store.clone(),
             )))
         };
         let graph_token_manager = if config.graph_oauth2_accounts.is_empty() {
@@ -107,6 +110,8 @@ impl MailImapServer {
         } else {
             Some(Arc::new(crate::oauth2::TokenManager::new(
                 config.graph_oauth2_accounts.clone(),
+                "graph",
+                token_store.clone(),
             )))
         };
         let ews_token_manager = if config.ews_oauth2_accounts.is_empty() {
@@ -114,6 +119,8 @@ impl MailImapServer {
         } else {
             Some(Arc::new(crate::oauth2::TokenManager::new(
                 config.ews_oauth2_accounts.clone(),
+                "ews",
+                token_store.clone(),
             )))
         };
         // EWS is opt-in. Unregistering keeps the tools out of the model's view
